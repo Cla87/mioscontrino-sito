@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mio Scontrino – Informativa sulla privacy</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; color: #1b1b1b; background: #fff; overflow-wrap: break-word; }
+  h1, h2, a { color: #1565C0; } h1 { font-size: 1.6em; } h2 { margin-top: 28px; font-size: 1.15em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: start; }
+  .small { color: #555; font-size: .9em; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } h1, h2, a { color: #8AB4F8; } td, th { border-color: #444; } .small { color: #aaa; } }
+</style>
+</head>
+<body>
+<h1>Mio Scontrino – Informativa sulla privacy</h1>
+<p class="small">Ultimo aggiornamento: 23 dicembre 2026 · <a href="privacy-en.html">English</a> · <a href="terms-it.html">Termini d'uso</a></p>
+<p><b>In breve:</b> Mio Scontrino non ha server, account, pubblicità né statistiche di utilizzo, e <b>non ha nemmeno il permesso di usare internet</b>. Scontrini, foto e nomi restano sul tuo telefono, cifrati. Noi non li riceviamo e non possiamo vederli.</p>
+<h2>1. Titolare del trattamento</h2>
+<p>STRANIVERSO DI CLAUDIA BANCHI (ditta individuale), Via Lulli 3, 50144 Firenze (FI), Italia – P. IVA 07408100480 – email: <a href="mailto:mioscontrino.app@gmail.com">mioscontrino.app@gmail.com</a>.</p>
+<p>L'app non ci trasmette alcun dato: sei tu a decidere cosa salvare e a chi darlo. Noi trattiamo dati personali solo se ci scrivi, per esempio per assistenza.</p>
+<h2>2. Quali dati tratta l'app e dove</h2>
+<table>
+<tr><th>Dato</th><th>Dove resta</th><th>Perché</th></tr>
+<tr><td>Foto di scontrini, fatture, prodotti e difetti</td><td>Solo sul telefono, nella memoria privata dell'app, cifrate (AES-256-GCM). Non compaiono nella galleria.</td><td>Conservarle prima che la carta scolorisca.</td></tr>
+<tr><td>Testo letto dallo scontrino, negozio, data, importi, prodotti, numeri di serie, note, stanze, storico di difetti e riparazioni</td><td>Solo sul telefono, in un database cifrato (SQLCipher, AES-256).</td><td>Ritrovare lo scontrino e calcolare la fine della garanzia.</td></tr>
+<tr><td>Nome della persona a cui hai fatto un regalo (facoltativo)</td><td>Come sopra: solo sul telefono.</td><td>Ricordarti a chi l'hai dato.</td></tr>
+<tr><td>Dati che possono trovarsi su uno scontrino (codice fiscale, tessera, ultime cifre della carta)</td><td>Come sopra. Quando prepari un PDF l'app può coprirli: controlla sempre l'anteprima.</td><td>Fanno parte del documento che conservi.</td></tr>
+<tr><td>Diagnostica (ultimi 50 eventi tecnici: data, tipo di errore, punto del codice; modello del telefono e versione)</td><td>Solo sul telefono, senza nomi, negozi, prezzi o testi. Si cancella dall'app. <b>Non viene mai inviata da sola.</b></td><td>Se la alleghi tu a un'email, ci aiuta a correggere un errore.</td></tr>
+<tr><td>Copia di sicurezza (facoltativa)</td><td>Un file cifrato con una password che conosci solo tu, nella cartella che scegli. Noi non lo riceviamo.</td><td>Recuperare i dati su un telefono nuovo.</td></tr>
+</table>
+<p>I dati dell'app sono esclusi dal backup automatico di Google. Le chiavi di cifratura sono protette dall'Android Keystore.</p>
+<p><b>Blocco dell'app:</b> impronta, volto o PIN sono gestiti da Android. L'app riceve solo l'esito: i dati biometrici non arrivano mai né all'app né a noi.</p>
+<h2>3. Fotocamera e lettura del testo</h2>
+<ul>
+<li>Il ritaglio dello scontrino usa <b>Google ML Kit Document Scanner</b>, parte di Google Play Services: le immagini sono elaborate sul telefono e non vengono inviate a Google. Al primo uso Google Play Services può scaricare il modulo necessario e, secondo i suoi termini, raccogliere dati tecnici di funzionamento.</li>
+<li>Il testo viene letto sul telefono con <b>ML Kit Text Recognition</b>, incluso nell'app: né immagini né testo escono dal telefono.</li>
+<li>Se quello strumento non è disponibile, l'app usa la fotocamera con il tuo permesso.</li>
+</ul>
+<h2>4. Quando i dati escono dal telefono</h2>
+<p>Solo quando lo decidi tu: se stampi, condividi o salvi un PDF, se salvi una copia di sicurezza, o se ci scrivi un'email. In questi casi vale l'informativa della stampante, dell'app o del servizio che scegli. <b>Il PDF non è cifrato</b>: chi lo riceve può leggerlo.</p>
+<h2>5. Dati di altre persone</h2>
+<p>Se scrivi il nome di chi ha ricevuto un regalo, o fotografi un documento con dati di altri, inserisci solo ciò che serve. Restano sul tuo telefono e puoi cancellarli quando vuoi. L'uso personale e domestico non rientra nel GDPR (art. 2.2.c); se usi l'app per la tua attività, sei tu il titolare di quei dati.</p>
+<h2>6. Servizi di terze parti</h2>
+<table>
+<tr><th>Servizio</th><th>Cosa riceve</th></tr>
+<tr><td>Google Play (acquisto del Pro)</td><td>I dati dell'acquisto e del pagamento, gestiti da Google come titolare autonomo. L'app riceve solo la conferma dell'acquisto. Google ci fornisce i resoconti di vendita previsti. <a href="https://policies.google.com/privacy">Privacy di Google</a></td></tr>
+<tr><td>Google Play Services (Document Scanner)</td><td>Le immagini non vengono inviate. Può raccogliere dati tecnici secondo i suoi termini, come titolare autonomo.</td></tr>
+</table>
+<h2>7. Base giuridica</h2>
+<p>Esecuzione del servizio che richiedi (art. 6.1.b GDPR). Per l'assistenza via email, rispondere alla tua richiesta (art. 6.1.b e 6.1.f GDPR).</p>
+<h2>8. Conservazione e cancellazione</h2>
+<ul>
+<li>Non conserviamo dati dell'app: non abbiamo server.</li>
+<li>Sul telefono restano finché non li cancelli: una voce alla volta, oppure tutto da <i>Impostazioni → Dati e sicurezza → Cancella tutti i dati</i>, o disinstallando l'app.</li>
+<li>I PDF e le copie di sicurezza che hai salvato li gestisci e cancelli tu.</li>
+<li>Le email di assistenza le conserviamo solo il tempo necessario a risponderti.</li>
+</ul>
+<p>Vedi anche: <a href="delete-data.html">Come eliminare i dati</a>.</p>
+<h2>9. Permessi richiesti</h2>
+<p>Fotocamera (foto), notifiche (avvisi di scadenza), impronta o biometria (blocco dell'app), avvio all'accensione e lavoro in background (controllo giornaliero delle scadenze), fatturazione di Google Play (acquisto del Pro). <b>Nessun permesso di internet, posizione, contatti o microfono.</b></p>
+<h2>10. I tuoi diritti</h2>
+<p>Puoi esercitare i diritti previsti dagli artt. 15-22 GDPR scrivendo a <a href="mailto:mioscontrino.app@gmail.com">mioscontrino.app@gmail.com</a>. I dati dell'app sono già sotto il tuo controllo: puoi vederli, correggerli, esportarli e cancellarli. Puoi proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
+<h2>11. Minori</h2>
+<p>L'app non è destinata a minori di 14 anni.</p>
+<h2>12. Modifiche</h2>
+<p>Le modifiche saranno pubblicate su questa pagina con la nuova data di aggiornamento.</p>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mio Scontrino – Privacy policy</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; color: #1b1b1b; background: #fff; overflow-wrap: break-word; }
+  h1, h2, a { color: #1565C0; } h1 { font-size: 1.6em; } h2 { margin-top: 28px; font-size: 1.15em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: start; }
+  .small { color: #555; font-size: .9em; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } h1, h2, a { color: #8AB4F8; } td, th { border-color: #444; } .small { color: #aaa; } }
+</style>
+</head>
+<body>
+<h1>Mio Scontrino – Privacy policy</h1>
+<p class="small">Last updated: 23 December 2026 · <a href="privacy-it.html">Italiano</a> · <a href="terms-en.html">Terms of use</a></p>
+<p><b>In short:</b> Mio Scontrino has no servers, accounts, ads or usage statistics, and <b>does not even have permission to use the internet</b>. Receipts, photos and names stay on your phone, encrypted. We do not receive them and cannot see them.</p>
+<h2>1. Data controller</h2>
+<p>STRANIVERSO DI CLAUDIA BANCHI (sole trader), Via Lulli 3, 50144 Florence, Italy – VAT IT07408100480 – email: <a href="mailto:mioscontrino.app@gmail.com">mioscontrino.app@gmail.com</a>.</p>
+<p>The app sends us no data: you decide what to save and who to give it to. We process personal data only if you write to us, for example for support.</p>
+<h2>2. What data the app handles and where</h2>
+<table>
+<tr><th>Data</th><th>Where it stays</th><th>Why</th></tr>
+<tr><td>Photos of receipts, invoices, products and defects</td><td>Only on the phone, in the app's private storage, encrypted (AES-256-GCM). They do not appear in the gallery.</td><td>To keep them before the paper fades.</td></tr>
+<tr><td>Text read from the receipt, shop, date, amounts, products, serial numbers, notes, rooms, history of defects and repairs</td><td>Only on the phone, in an encrypted database (SQLCipher, AES-256).</td><td>To find the receipt and work out when the warranty ends.</td></tr>
+<tr><td>Name of the person you gave a present to (optional)</td><td>As above: only on the phone.</td><td>To remind you who has it.</td></tr>
+<tr><td>Data that may appear on a receipt (tax code, loyalty card, last digits of the payment card)</td><td>As above. When you prepare a PDF the app can cover them: always check the preview.</td><td>They are part of the document you keep.</td></tr>
+<tr><td>Diagnostics (last 50 technical events: date, type of error, point in the code; phone model and version)</td><td>Only on the phone, without names, shops, prices or texts. You can delete it in the app. <b>It is never sent by itself.</b></td><td>If you attach it to an email, it helps us fix an error.</td></tr>
+<tr><td>Backup (optional)</td><td>A file encrypted with a password only you know, in the folder you choose. We do not receive it.</td><td>To recover your data on a new phone.</td></tr>
+</table>
+<p>The app's data is excluded from Google's automatic backup. Encryption keys are protected by the Android Keystore.</p>
+<p><b>App lock:</b> fingerprint, face or PIN are handled by Android. The app only receives the result: biometric data never reaches the app or us.</p>
+<h2>3. Camera and text reading</h2>
+<ul>
+<li>Cropping the receipt uses <b>Google ML Kit Document Scanner</b>, part of Google Play Services: images are processed on the phone and are not sent to Google. At first use Google Play Services may download the module it needs and, under its own terms, collect technical operating data.</li>
+<li>Text is read on the phone with <b>ML Kit Text Recognition</b>, included in the app: neither images nor text leave the phone.</li>
+<li>If that tool is not available, the app uses the camera with your permission.</li>
+</ul>
+<h2>4. When data leaves the phone</h2>
+<p>Only when you decide: if you print, share or save a PDF, if you save a backup, or if you email us. In those cases the policy of the printer, app or service you choose applies. <b>The PDF is not encrypted</b>: whoever receives it can read it.</p>
+<h2>5. Other people's data</h2>
+<p>If you write the name of someone who received a present, or photograph a document containing other people's data, enter only what is needed. It stays on your phone and you can delete it at any time. Personal and household use falls outside the GDPR (art. 2.2.c); if you use the app for your business, you are the controller of that data.</p>
+<h2>6. Third-party services</h2>
+<table>
+<tr><th>Service</th><th>What it receives</th></tr>
+<tr><td>Google Play (buying Pro)</td><td>Purchase and payment data, handled by Google as an independent controller. The app only receives confirmation of the purchase. Google gives us its standard sales reports. <a href="https://policies.google.com/privacy">Google privacy policy</a></td></tr>
+<tr><td>Google Play Services (Document Scanner)</td><td>Images are not sent. It may collect technical data under its own terms, as an independent controller.</td></tr>
+</table>
+<h2>7. Legal basis</h2>
+<p>Performance of the service you request (art. 6.1.b GDPR). For email support, answering your request (art. 6.1.b and 6.1.f GDPR).</p>
+<h2>8. Retention and deletion</h2>
+<ul>
+<li>We keep no app data: we have no servers.</li>
+<li>On the phone it stays until you delete it: one entry at a time, or everything from <i>Settings → Data and security → Delete all data</i>, or by uninstalling the app.</li>
+<li>PDFs and backups you have saved are yours to manage and delete.</li>
+<li>We keep support emails only as long as needed to answer you.</li>
+</ul>
+<p>See also: <a href="delete-data.html">How to delete your data</a>.</p>
+<h2>9. Permissions</h2>
+<p>Camera (photos), notifications (expiry notices), fingerprint or biometrics (app lock), start at boot and background work (daily expiry check), Google Play billing (buying Pro). <b>No internet, location, contacts or microphone permission.</b></p>
+<h2>10. Your rights</h2>
+<p>You can exercise your rights under arts. 15-22 GDPR by writing to <a href="mailto:mioscontrino.app@gmail.com">mioscontrino.app@gmail.com</a>. The app's data is already under your control: you can view, correct, export and delete it. You may lodge a complaint with your data protection authority (in Italy: <a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
+<h2>11. Children</h2>
+<p>The app is not intended for children under 14.</p>
+<h2>12. Changes</h2>
+<p>Changes will be published on this page with the new date.</p>
+</body>
+</html>
