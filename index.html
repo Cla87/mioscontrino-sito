@@ -1,24 +1,291 @@
 <!doctype html>
+<!-- Ultima Modifica 28-12-2026 ore 01:32 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mio Scontrino – La Garanzia non si smarrisce più</title>
+<meta name="description" content="Mio Scontrino conserva scontrini e fatture prima che scoloriscano e ti avvisa quando la garanzia sta per finire. Dati cifrati sul telefono, nessun account, nessuna pubblicità.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; color: #1b1b1b; background: #fff; overflow-wrap: break-word; }
-  h1, h2, a { color: #1565C0; } h1 { font-size: 1.6em; } h2 { margin-top: 28px; font-size: 1.15em; }
-  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: start; }
-  .small { color: #555; font-size: .9em; }
-  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } h1, h2, a { color: #8AB4F8; } td, th { border-color: #444; } .small { color: #aaa; } }
+  :root {
+    --blue:#1565C0; --blue-d:#082F5F; --free:#1F7A4A; --pro:#B07800; --amber:#FFC107;
+    --bg:#F7F9FC; --card:#FFFFFF; --text:#1B1B1F; --muted:#5A6070; --line:#E1E6EF;
+  }
+  [data-theme="dark"] {
+    --bg:#101318; --card:#1A1F27; --text:#E8EAF0; --muted:#A3AAB8; --line:#2A313C;
+    --free:#4CC38A; --pro:#E0AA2E;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--blue); } [data-theme="dark"] a { color:#90CAF9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  html[lang="it"] [lang-only="en"], html[lang="en"] [lang-only="it"] { display:none !important; }
+
+  /* barra */
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; color:#fff; text-decoration:none; }
+  .brand img { width:40px; height:40px; border-radius:10px; }
+  .tools button { background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer; margin-left:6px; }
+  .tools button:hover { background:rgba(255,255,255,.28); }
+
+  /* hero */
+  header { background:linear-gradient(160deg,var(--blue),var(--blue-d)); color:#fff; padding-bottom:56px; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding-top:30px; }
+  .hero h1 { font-size:clamp(2.1rem,5vw,3.3rem); line-height:1.1; margin:0 0 16px; }
+  .hero p.lead { font-size:1.2rem; color:#DCE8FA; margin:0 0 24px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; padding:0; list-style:none; }
+  .chips li { background:rgba(255,255,255,.14); border-radius:999px; padding:6px 14px; font-size:.95rem; }
+  
+
+  section { padding:64px 0; }
+  h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 32px; font-size:1.1rem; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .card .ico { font-size:1.8rem; }
+  .card h3 { margin:8px 0 6px; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); }
+
+  /* sicurezza */
+  .sec { background:linear-gradient(160deg,#0B2545,#13315C); color:#fff; }
+  .sec .sub { color:#B9C8E0; }
+  .sec .card { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); }
+  .sec .card p { color:#C9D6EA; }
+  .sec .badge { display:inline-block; background:var(--amber); color:#1B1B1F; font-weight:700; font-size:.8rem; border-radius:999px; padding:3px 10px; margin-bottom:14px; }
+
+
+  /* gratis / pro */
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .plan { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:26px; }
+  .plan.free { border-color:var(--free); } .plan.pro { border-color:var(--pro); }
+  .tag { display:inline-block; color:#fff; font-weight:700; letter-spacing:.05em; border-radius:8px; padding:4px 12px; font-size:.85rem; }
+  .free .tag { background:var(--free); } .pro .tag { background:var(--pro); }
+  .plan h3 { margin:12px 0 4px; font-size:1.3rem; }
+  .plan .note { color:var(--muted); margin:0 0 14px; }
+  .plan ul { margin:0; padding-left:0; list-style:none; }
+  .plan li { padding:6px 0 6px 28px; position:relative; border-top:1px solid var(--line); }
+  .plan li::before { content:"✓"; position:absolute; left:4px; font-weight:700; }
+  .free li::before { color:var(--free); } .pro li::before { color:var(--pro); }
+
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:10px; }
+  summary { font-weight:600; cursor:pointer; }
+  details p { color:var(--muted); margin:10px 0 0; }
+
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:.92rem; }
+  footer .links a { margin-right:16px; }
+
+  @media (max-width:760px) {
+    .hero, .plans { grid-template-columns:1fr; }
+  }
+
+  .bar .brand { color:#fff; } h2:has(+ .grid), h2 + h2:has(+ .grid), h2:has(+ div) { margin-bottom:28px; } .sec .grid { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .brand svg { width:40px; height:40px; }
+  .soon { display:inline-block; background:#fff; color:#0D3C78; padding:12px 22px; border-radius:12px; font-weight:700; }
+  .hero > *, .plans > * { min-width:0; }
+  .card svg { width:44px; height:44px; display:block; }
+  .plan ul + ul { margin-top:0; }
+
+  /* disegno dell'app, con dati inventati */
+  .phone { justify-self:center; width:min(310px,84vw); background:#E7E9EF; color:#1B1B1F; border:9px solid #0A1A2E; border-radius:38px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.35); font-size:.86rem; line-height:1.3; }
+  .phone .top { background:linear-gradient(#1565C0,#082F5F); color:#fff; padding:20px 16px; border-radius:0 0 24px 24px; }
+  .phone .top b { display:block; font-size:1.05rem; }
+  .phone .now { display:flex; gap:14px; align-items:center; margin-top:14px; }
+  .ring { flex:0 0 auto; border-radius:50%; display:grid; place-items:center; text-align:center; }
+  .ring.big { width:104px; height:104px; background:radial-gradient(#fff 58%,transparent 59%),conic-gradient(#E09B00 6%,#D9DEE7 0); border:4px solid #fff; }
+  .ring.big strong { display:block; font-size:1.7rem; line-height:1; color:#1B1B1F; } .ring.big span { color:#1B1B1F; font-size:.75rem; }
+  .phone .list { padding:14px 12px 20px; display:grid; gap:10px; }
+  .item { background:#fff; border-radius:18px; padding:10px 12px; display:flex; gap:12px; align-items:center; }
+  .item .ring { width:52px; height:52px; font-size:1.35rem; }
+  .item div:nth-child(2) { flex:1; min-width:0; }
+  .item small { display:block; color:#5A6070; }
+  .pill { display:inline-block; border-radius:999px; padding:2px 9px; font-weight:600; font-size:.74rem; margin-top:4px; }
+  .ok { background:#DFF3E6; color:#12472A; } .mid { background:#FFD98A; color:#3A2800; } .end { background:#B3261E; color:#fff; }
+  .item .days { text-align:center; font-size:.72rem; } .item .days b { display:block; font-size:1.05rem; }
+
+  /* passi */
+  .steps { counter-reset:s; } .steps .card { counter-increment:s; }
+  .steps .card::before { content:counter(s); display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#1565C0; color:#fff; font-weight:700; }
+  .note-box { border-inline-start:4px solid var(--amber); background:var(--card); border-radius:0 14px 14px 0; padding:16px 20px; }
+  .links a { display:inline-block; padding:4px 0; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
 </style>
 </head>
 <body>
-<h1>Mio Scontrino – La Garanzia non si smarrisce più</h1>
-<p>Gli scontrini scoloriscono. Mio Scontrino conserva la foto e il testo, ti ricorda fino a quando dura la garanzia e, se qualcosa si rompe, prepara la copia da portare al negozio. Tutto resta sul tuo telefono, cifrato: niente account, niente pubblicità, niente internet.</p>
-<p><a href="privacy-it.html">Informativa privacy</a> · <a href="terms-it.html">Termini d'uso</a> · <a href="delete-data.html">Eliminare i dati</a></p>
-<h2>The warranty never gets lost again</h2>
-<p>Receipts fade. Mio Scontrino keeps the photo and the text, reminds you how long the warranty lasts and, if something breaks, prepares the copy to take to the shop. Everything stays on your phone, encrypted: no account, no ads, no internet.</p>
-<p><a href="privacy-en.html">Privacy policy</a> · <a href="terms-en.html">Terms of use</a> · <a href="delete-data.html">Delete your data</a></p>
-<p>Contatti / Contact: <a href="mailto:mioscontrino.app@gmail.com">mioscontrino.app@gmail.com</a></p>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#"><svg viewBox="18 18 72 72" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2F86E0"/><stop offset="1" stop-color="#0D4A94"/></linearGradient></defs><rect x="18" y="18" width="72" height="72" rx="17" fill="url(#g)"/><path fill="#fff" d="M32 24h36v52l-4.5-4l-4.5 4l-4.5-4l-4.5 4l-4.5-4l-4.5 4l-4.5-4l-4.5 4z"/><path fill="#1565C0" d="M40 31h20v4h-20z"/><path fill="#B8C4D6" d="M37 41h15v3h-15zM57 41h6v3h-6zM37 48h15v3h-15zM57 48h6v3h-6zM37 55h12v3h-12z"/><path fill="#2E9A5B" d="M66 49l15 5v11c0 11-7 17-15 21c-8-4-15-10-15-21v-11z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M59 67l5 5l9-11"/></svg>Mio Scontrino</a>
+      <div class="tools">
+        <button id="langBtn" type="button" aria-label="Cambia lingua / Change language">EN</button>
+        <button id="themeBtn" type="button" aria-label="Tema chiaro o scuro / Light or dark theme">◐</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1 lang-only="it">La Garanzia non si smarrisce più.</h1><h1 lang-only="en">The warranty never gets lost again.</h1>
+        <p class="lead" lang-only="it">Gli scontrini scoloriscono. Mio Scontrino ne conserva la foto e il testo, conta i giorni di garanzia e, se qualcosa si rompe, prepara la copia da portare al negozio.</p><p class="lead" lang-only="en">Receipts fade. Mio Scontrino keeps the photo and the text, counts the warranty days and, if something breaks, prepares the copy to take to the shop.</p>
+        <ul class="chips" lang-only="it"><li>🔒 Nessun account</li><li>🚫 Zero pubblicità</li><li>✈️ Nessun accesso a internet</li><li>🌍 21 lingue</li></ul>
+        <ul class="chips" lang-only="en"><li>🔒 No account</li><li>🚫 Zero ads</li><li>✈️ No internet access</li><li>🌍 21 languages</li></ul>
+        <span class="soon" lang-only="it">In arrivo su Google Play</span><span class="soon" lang-only="en">Coming soon to Google Play</span>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="top"><b lang-only="it">Da controllare ora</b><b lang-only="en">To check now</b>
+          <div class="now"><div class="ring big"><div><strong>19</strong><span lang-only="it">giorni</span><span lang-only="en">days</span></div></div><div><b lang-only="it">Trapano a batteria</b><b lang-only="en">Cordless drill</b><span lang-only="it">Garanzia fino all'11 gen 2027</span><span lang-only="en">Warranty until 11 Jan 2027</span></div></div></div>
+        <div class="list">
+          <div class="item"><div class="ring" style="background:radial-gradient(#E3DAF8 58%,transparent 59%),conic-gradient(#E09B00 8%,#C9CED7 0)">📱</div><div><strong lang-only="it">Telefono di mamma</strong><strong lang-only="en">Mum's phone</strong><small>Tecno Shop</small><span class="pill mid" lang-only="it">19 gen 2027</span><span class="pill mid" lang-only="en">19 Jan 2027</span></div><div class="days"><b>27</b><span lang-only="it">giorni</span><span lang-only="en">days</span></div></div>
+          <div class="item"><div class="ring" style="background:radial-gradient(#CFE3FB 58%,transparent 59%),conic-gradient(#2E9A5B 94%,#C9CED7 0)">🧺</div><div><strong lang-only="it">Lavatrice 9 kg</strong><strong lang-only="en">Washing machine</strong><small>Casa Elettrica</small><span class="pill ok" lang-only="it">23 set 2030</span><span class="pill ok" lang-only="en">23 Sep 2030</span></div><div class="days"><b>1370</b><span lang-only="it">giorni</span><span lang-only="en">days</span></div></div>
+          <div class="item"><div class="ring" style="background:radial-gradient(#FFD9D4 58%,transparent 59%),conic-gradient(#C9CED7 0%,#C9CED7 0)">🪑</div><div><strong lang-only="it">Sedia da ufficio</strong><strong lang-only="en">Office chair</strong><small>Mobili &amp; Co</small><span class="pill end" lang-only="it">Scaduta</span><span class="pill end" lang-only="en">Expired</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Come funziona</h2><h2 lang-only="en">How it works</h2>
+      <p class="sub" lang-only="it">Tre passi e sei a posto.</p><p class="sub" lang-only="en">Three steps and you are set.</p>
+      <div class="grid steps">
+        <div class="card">
+          <h3 lang-only="it">Fotografa</h3><h3 lang-only="en">Take a photo</h3>
+          <p lang-only="it">Scontrino o fattura, anche lungo o in PDF. L'app legge negozio, data e totale: tu controlli e correggi.</p><p lang-only="en">Receipt or invoice, even a long one or a PDF. The app reads shop, date and total: you check and correct them.</p></div>
+        <div class="card">
+          <h3 lang-only="it">Aggiungi i prodotti</h3><h3 lang-only="en">Add the products</h3>
+          <p lang-only="it">Scegli quelli di cui vuoi seguire la garanzia. Se hai comprato un'estensione, si aggiunge alla fine.</p><p lang-only="en">Choose the ones whose warranty you want to follow. If you bought an extension, it is added at the end.</p></div>
+        <div class="card">
+          <h3 lang-only="it">Ricevi l'avviso</h3><h3 lang-only="en">Get the notice</h3>
+          <p lang-only="it">2 mesi e 1 mese prima della scadenza, in tempo per controllare che tutto funzioni.</p><p lang-only="en">2 months and 1 month before expiry, in time to check that everything works.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Tutto quello che serve, quando serve</h2><h2 lang-only="en">Everything you need, when you need it</h2>
+      
+      <div class="grid">
+        <div class="card"><div class="ico" aria-hidden="true">⏳</div>
+          <h3 lang-only="it">Conto alla rovescia</h3><h3 lang-only="en">Countdown</h3>
+          <p lang-only="it">Verde se la garanzia è valida, giallo se sta per finire, rosso se è scaduta. In alto trovi cosa controllare ora.</p><p lang-only="en">Green if the warranty is valid, yellow if it is about to end, red if it has expired. What to check now is at the top.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🖨️</div>
+          <h3 lang-only="it">Stampa o condividi</h3><h3 lang-only="en">Print or share</h3>
+          <p lang-only="it">Il PDF si crea solo quando lo chiedi, e puoi coprire i numeri delle carte.</p><p lang-only="en">The PDF is created only when you ask for it, and you can hide card numbers.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🔧</div>
+          <h3 lang-only="it">Se si rompe</h3><h3 lang-only="en">If it breaks</h3>
+          <p lang-only="it">Descrivi il difetto e prepara il documento per il negozio. Riparazioni e sostituzioni restano nello storico.</p><p lang-only="en">Describe the defect and prepare the document for the shop. Repairs and replacements stay in the history.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🎁</div>
+          <h3 lang-only="it">Regali</h3><h3 lang-only="en">Gifts</h3>
+          <p lang-only="it">Segna a chi hai fatto un regalo e crea uno scontrino di cortesia senza prezzo. Funzione Pro.</p><p lang-only="en">Note who received a gift and create a gift receipt without the price. Pro feature.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📁</div>
+          <h3 lang-only="it">Cartelle</h3><h3 lang-only="en">Folders</h3>
+          <p lang-only="it">Scuola, Lavoro, Casa, Personali e quelle che crei tu. La ricerca guarda in tutte.</p><p lang-only="en">School, Work, Home, Personal and those you create. Search looks in all of them.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🗑️</div>
+          <h3 lang-only="it">Cestino</h3><h3 lang-only="en">Trash</h3>
+          <p lang-only="it">Hai eliminato per sbaglio? Hai 30 giorni per ripensarci.</p><p lang-only="en">Deleted by mistake? You have 30 days to change your mind.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="badge" lang-only="it">PRIVACY E SICUREZZA</span><span class="badge" lang-only="en">PRIVACY &amp; SECURITY</span><h2 lang-only="it">I tuoi acquisti sono affari tuoi</h2><h2 lang-only="en">What you buy is your business</h2>
+      <p class="sub" lang-only="it">Noi non riceviamo i tuoi scontrini e non possiamo vederli.</p><p class="sub" lang-only="en">We do not receive your receipts and cannot see them.</p>
+      <div class="grid">
+        <div class="card"><div class="ico" aria-hidden="true">✈️</div>
+          <h3 lang-only="it">Nessun accesso a internet</h3><h3 lang-only="en">No internet access</h3>
+          <p lang-only="it">L'app non ha il permesso di collegarsi alla rete. Puoi controllarlo tra i permessi del telefono.</p><p lang-only="en">The app has no permission to connect to the network. You can check it in your phone's permissions.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🔐</div>
+          <h3 lang-only="it">Foto e dati cifrati</h3><h3 lang-only="en">Encrypted photos and data</h3>
+          <p lang-only="it">Cifratura AES-256, con chiavi protette da Android. Le foto non compaiono nella galleria.</p><p lang-only="en">AES-256 encryption, with keys protected by Android. Photos do not appear in the gallery.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🙈</div>
+          <h3 lang-only="it">Nessun account</h3><h3 lang-only="en">No account</h3>
+          <p lang-only="it">Niente registrazione, email o password per iniziare.</p><p lang-only="en">No sign-up, email or password to get started.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">💾</div>
+          <h3 lang-only="it">Copia solo tua</h3><h3 lang-only="en">Your own backup</h3>
+          <p lang-only="it">Un file protetto da una password che conosci solo tu, salvato dove vuoi.</p><p lang-only="en">A file protected by a password only you know, saved where you want.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Gratis o Pro?</h2><h2 lang-only="en">Free or Pro?</h2>
+      <p class="sub" lang-only="it">L'archivio e gli avvisi sono gratis. Il Pro aggiunge le comodità.</p><p class="sub" lang-only="en">The archive and notices are free. Pro adds the extras.</p>
+      <div class="plans">
+        <div class="plan free"><span class="tag" lang-only="it">GRATIS</span><span class="tag" lang-only="en">FREE</span>
+          <h3 lang-only="it">L'archivio completo</h3><h3 lang-only="en">The complete archive</h3>
+          <p class="note" lang-only="it">Senza limiti di tempo e senza pubblicità.</p><p class="note" lang-only="en">No time limit and no ads.</p>
+          <ul lang-only="it"><li>Scontrini, fatture e prodotti senza limiti</li><li>Negozio, data e totale letti dalla foto</li><li>Avvisi 2 mesi e 1 mese prima della scadenza</li><li>Un'estensione di garanzia per prodotto</li><li>Stampa e PDF, coprendo i numeri delle carte</li><li>Segnalazione semplice del difetto</li><li>4 cartelle pronte e 3 tue</li><li>Cestino di 30 giorni</li><li>Copia di sicurezza con password</li></ul>
+          <ul lang-only="en"><li>Unlimited receipts, invoices and products</li><li>Shop, date and total read from the photo</li><li>Notices 2 months and 1 month before expiry</li><li>One warranty extension per product</li><li>Print and PDF, hiding card numbers</li><li>Simple defect report</li><li>4 ready-made folders and 3 of your own</li><li>30-day trash</li><li>Password-protected backup</li></ul></div>
+        <div class="plan pro"><span class="tag">PRO</span>
+          <h3 lang-only="it">Si paga una volta sola</h3><h3 lang-only="en">Paid only once</h3>
+          <p class="note" lang-only="it">Con Google Play. Nessun abbonamento.</p><p class="note" lang-only="en">Through Google Play. No subscription.</p>
+          <ul lang-only="it"><li>Regali: segni a chi, lo scontrino lo tieni tu</li><li>Scontrino di cortesia senza prezzo</li><li>Prodotti divisi per stanza</li><li>Avvisi quando vuoi tu, da 6 mesi a 7 giorni prima</li><li>Dossier difetto con foto, lista di controllo e storico</li><li>Più estensioni sullo stesso prodotto</li><li>30 cartelle tue</li><li>Blocco dell'app con impronta, volto o PIN</li><li>Copre anche codice fiscale, IBAN, email e tessere</li></ul>
+          <ul lang-only="en"><li>Gifts: note who has them, you keep the receipt</li><li>Gift receipt without the price</li><li>Products divided by room</li><li>Notices when you want, from 6 months to 7 days before</li><li>Defect report with photos, checklist and history</li><li>Several extensions on the same product</li><li>30 folders of your own</li><li>App lock with fingerprint, face or PIN</li><li>Also hides tax code, IBAN, email and loyalty cards</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Domande frequenti</h2><h2 lang-only="en">Frequently asked questions</h2>
+      
+      <div lang-only="it">
+        <details><summary>Serve un account?</summary><p>No. Installi l'app e la usi. Il Pro si compra con Google Play e si ripristina con lo stesso account Google.</p></details>
+        <details><summary>La copia stampata vale in negozio?</summary><p>Di solito basta dimostrare l'acquisto, ma alcuni negozi possono chiedere l'originale. Se puoi, conserva anche quello.</p></details>
+        <details><summary>Come viene calcolata la garanzia?</summary><p>Dalla data dello scontrino, o dal giorno di ricezione se il prodotto è stato spedito. L'app propone di solito 24 mesi per i privati e 12 per le partite IVA, e puoi cambiarli. È un promemoria: la durata reale dipende dal paese, da chi compra e dagli accordi.</p></details>
+        <details><summary>Se regalo un prodotto cambia la garanzia?</summary><p>No. Il regalo serve solo a ricordarti a chi l'hai dato: lo scontrino resta a te.</p></details>
+        <details><summary>Cosa succede se perdo il telefono?</summary><p>I dati sono solo lì: si recuperano da una copia di sicurezza che hai salvato tu. Ogni tanto falla, e conserva la password: senza, la copia non si apre.</p></details>
+        <details><summary>In quali lingue è l'app?</summary><p>In 21 lingue: italiano, inglese, albanese, arabo, ceco, cinese, croato, francese, giapponese, greco, olandese, polacco, portoghese, rumeno, russo, spagnolo, svedese, tedesco, turco, ucraino e ungherese. La lettura automatica dello scontrino riconosce l'alfabeto latino; negli altri casi scrivi i dati a mano.</p></details>
+        <details><summary>Come cancello i miei dati?</summary><p>Da Impostazioni → Dati e sicurezza → Cancella tutti i dati. Tutti i dettagli sono in <a href="delete-data.html">Eliminare i dati</a>.</p></details>
+      </div>
+      <div lang-only="en">
+        <details><summary>Do I need an account?</summary><p>No. Install the app and use it. Pro is bought through Google Play and restored with the same Google account.</p></details>
+        <details><summary>Does the shop accept the printed copy?</summary><p>Proof of purchase is usually enough, but some shops may ask for the original. If you can, keep that too.</p></details>
+        <details><summary>How is the warranty calculated?</summary><p>From the receipt date, or from the day you received the product if it was shipped. The app usually suggests 24 months for private buyers and 12 for businesses, and you can change them. It is a reminder: the real duration depends on the country, the buyer and the agreements.</p></details>
+        <details><summary>Does the warranty change if I give a product as a gift?</summary><p>No. Marking a gift only reminds you who has it: the receipt stays with you.</p></details>
+        <details><summary>What if I lose my phone?</summary><p>Your data is only there: it can be recovered from a backup you saved yourself. Make one now and then and keep the password: without it the backup cannot be opened.</p></details>
+        <details><summary>Which languages does the app support?</summary><p>21 languages: English, Italian, Albanian, Arabic, Chinese, Croatian, Czech, Dutch, French, German, Greek, Hungarian, Japanese, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Turkish and Ukrainian. Automatic receipt reading recognises the Latin alphabet; otherwise you type the details in.</p></details>
+        <details><summary>How do I delete my data?</summary><p>In Settings → Data and security → Delete all data. Full details in <a href="delete-data.html">Delete your data</a>.</p></details>
+      </div>
+      <p class="note-box"><span lang-only="it"><b>Buono a sapersi.</b> Le date sono un promemoria informativo: i tuoi diritti dipendono dalla legge e dagli accordi con il venditore, non dall'app.</span><span lang-only="en"><b>Good to know.</b> Dates are an informative reminder: your rights depend on the law and on your agreements with the seller, not on the app.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="links">
+      <a href="privacy-it.html" lang-only="it">Informativa privacy</a><a href="privacy-en.html" lang-only="en">Privacy policy</a>
+      <a href="terms-it.html" lang-only="it">Termini d'uso</a><a href="terms-en.html" lang-only="en">Terms of use</a>
+      <a href="delete-data.html"><span lang-only="it">Eliminare i dati</span><span lang-only="en">Delete your data</span></a>
+      <a href="mailto:mioscontrino.app@gmail.com">mioscontrino.app@gmail.com</a>
+    </p>
+    <p>© 2026 STRANIVERSO DI CLAUDIA BANCHI – Via Lulli 3, 50144 Firenze (FI), Italia – P. IVA 07408100480</p>
+    <p><span lang-only="it">Google Play è un marchio di Google LLC.</span><span lang-only="en">Google Play is a trademark of Google LLC.</span></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    var lang = store.get('ms-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+    var theme = store.get('ms-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function apply() {
+      html.lang = lang; html.dataset.theme = theme;
+      document.getElementById('langBtn').textContent = lang === 'it' ? 'EN' : 'IT';
+    }
+    document.getElementById('langBtn').onclick = function () { lang = lang === 'it' ? 'en' : 'it'; store.set('ms-lang', lang); apply(); };
+    document.getElementById('themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; store.set('ms-theme', theme); apply(); };
+    apply();
+  })();
+</script>
 </body>
 </html>
